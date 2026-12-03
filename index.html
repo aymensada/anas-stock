@@ -62,7 +62,7 @@
 </head>
 <body>
 <header>
-  <div class="brand"><div class="logo">📦</div><span id="t_brand">MonStock</span></div>
+  <div class="brand"><div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#04241a" stroke-width="2.4"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><span id="t_brand">MonStock</span></div>
   <div class="lang">
     <button id="btn-fr" class="active" onclick="setLang('fr')">FR</button>
     <button id="btn-ar" onclick="setLang('ar')">AR</button>
@@ -77,7 +77,7 @@
   </div>
   <div class="alert" id="low-alert"></div>
   <div class="toolbar">
-    <div class="search"><input id="q" placeholder="🔎 Rechercher un produit…" oninput="render()"></div>
+    <div class="search"><input id="q" placeholder="Rechercher un produit…" oninput="render()"></div>
     <button class="btn" onclick="openAdd()" id="t_add">+ Ajouter un produit</button>
   </div>
   <div id="table-wrap"></div>
@@ -121,14 +121,14 @@ const T = {
       add:'+ Ajouter un produit', name:'Nom', cat:'Catégorie', qty:'Quantité', price:'Prix', status:'État', min:'Seuil', actions:'',
       ok:'En stock', lowp:'Stock faible', out:'Rupture', m_add:'Ajouter un produit', m_edit:'Modifier le produit',
       f_name:'Nom du produit', f_cat:'Catégorie', f_qty:'Quantité', f_price:'Prix de vente (MAD)', f_min:"Seuil d'alerte",
-      cancel:'Annuler', save:'Enregistrer', q:'🔎 Rechercher un produit…', empty:'Aucun produit. Ajoutez-en un pour commencer.',
-      alert:'⚠️ Produits à réapprovisionner : ', total:'Total'},
+      cancel:'Annuler', save:'Enregistrer', q:'Rechercher un produit…', empty:'Aucun produit. Ajoutez-en un pour commencer.',
+      alert:'Produits à réapprovisionner : ', total:'Total'},
   ar:{brand:'مخزني', products:'المنتجات', value:'قيمة المخزون', units:'الوحدات في المخزون', low:'مخزون منخفض', low_sub:'يحتاج تزويد',
       add:'+ إضافة منتج', name:'الاسم', cat:'الفئة', qty:'الكمية', price:'الثمن', status:'الحالة', min:'الحد', actions:'',
       ok:'متوفر', lowp:'كمية منخفضة', out:'نافد', m_add:'إضافة منتج', m_edit:'تعديل المنتج',
       f_name:'اسم المنتج', f_cat:'الفئة', f_qty:'الكمية', f_price:'ثمن البيع (درهم)', f_min:'حد التنبيه',
-      cancel:'إلغاء', save:'حفظ', q:'🔎 ابحث عن منتج…', empty:'لا توجد منتجات. أضف منتجاً للبدء.',
-      alert:'⚠️ منتجات تحتاج تزويداً: ', total:'المجموع'}
+      cancel:'إلغاء', save:'حفظ', q:'ابحث عن منتج…', empty:'لا توجد منتجات. أضف منتجاً للبدء.',
+      alert:'يحتاج تزويداً: ', total:'المجموع'}
 };
 let lang = 'fr';
 function setLang(l){
@@ -172,8 +172,8 @@ function render(){
       <td data-l="${T[lang].price}">${fmt(p.price)} MAD</td>
       <td data-l="${T[lang].status}"><span class="pill ${s}">${stT[s]}</span></td>
       <td><div class="row-actions">
-        <button class="icon" onclick="openEdit(${p.id})">✏️</button>
-        <button class="icon" onclick="del(${p.id})">🗑️</button>
+        <button class="icon" onclick="openEdit(${p.id})"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.8 2.8 0 114 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></button>
+        <button class="icon" onclick="del(${p.id})"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2m-9 0v14a2 2 0 002 2h6a2 2 0 002-2V6"/></svg></button>
       </div></td></tr>`;
   }).join('') + '</tbody></table>';
 }
